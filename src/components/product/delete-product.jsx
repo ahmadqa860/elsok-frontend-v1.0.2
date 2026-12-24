@@ -1,6 +1,6 @@
 import React from 'react'
 import Form from '../common/form'
-import {apiUrl} from "../../config.json";
+import {apiUrl} from "../../config";
 import http from '../../services/httpService';
 
 class DeleteShop extends Form {

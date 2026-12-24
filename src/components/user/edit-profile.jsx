@@ -1,6 +1,6 @@
 import React from "react";
 import http from "../../services/httpService";
-import { apiUrl } from "../../config.json";
+import { apiUrl } from "../../config";
 import Form from '../common/form';
 import ProfileSidebar from '../utils/profileSidebar';
 import ProfileHeader from '../utils/profileHeader';

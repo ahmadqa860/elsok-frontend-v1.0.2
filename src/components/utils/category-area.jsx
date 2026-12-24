@@ -1,6 +1,6 @@
 import React,{Component} from 'react';
 import http from "../../services/httpService";
-import {apiUrl} from "../../config.json";
+import {apiUrl} from "../../config";
 import { NavLink } from 'react-router-dom';
 
 import carsCategoryImage from "../../img/bg-img/carsCategory.jpg";

@@ -3,7 +3,7 @@ import { Switch, Route } from "react-router-dom";
 import { ProtectedRoute } from "./protectedRoute";
 import userInfo from "./services/userService";
 import http from "./services/httpService";
-import { apiUrl } from "./config.json";
+import { apiUrl } from "./config";
 
 import Navbar from "./components/utils/navbar";
 import Footer from "./components/utils/footer";

@@ -2,7 +2,7 @@ import React from "react";
 import Form from "../common/form";
 import Joi from "joi-browser";
 import http from "../../services/httpService";
-import { apiUrl } from "../../config.json";
+import { apiUrl } from "../../config";
 
 class AllShops extends Form {
    state = {

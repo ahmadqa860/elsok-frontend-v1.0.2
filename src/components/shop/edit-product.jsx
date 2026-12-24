@@ -1,7 +1,7 @@
 import React from 'react';
 import Form from '../common/form';
 import http from '../../services/httpService';
-import {apiUrl} from '../../config.json';
+import {apiUrl} from '../../config';
 
  class EditProduct extends Form {
 

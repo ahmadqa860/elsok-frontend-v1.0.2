@@ -1,7 +1,7 @@
 import React,{Component} from 'react';
 import http from '../../services/httpService';
-import {apiUrl} from '../../config.json';
-import {storageUrl} from '../../config.json';
+import {apiUrl} from '../../config';
+import {storageUrl} from '../../config';
 import { Link } from 'react-router-dom';
 import "../../css/productDetails.css";
 import {

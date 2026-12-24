@@ -1,7 +1,7 @@
 import React,{Component} from 'react';
 import http from '../../services/httpService';
 import {logout} from '../../services/userService';
-import {apiUrl} from '../../config.json';
+import {apiUrl} from '../../config';
 import {NavLink} from 'react-router-dom';
 import "../../css/navbar.css";
 import elsokLogo from "../../img/core-img/elsok-logo.svg";

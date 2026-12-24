@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import {apiUrl} from "../config.json";
+import {apiUrl} from "../config";
 import http from "../services/httpService";
 
 import Product from "./utils/product";

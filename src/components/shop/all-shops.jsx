@@ -1,6 +1,6 @@
 import React, { Component } from "react";
 import http from "../../services/httpService";
-import { apiUrl } from "../../config.json";
+import { apiUrl } from "../../config";
 import { Link } from "react-router-dom";
 
 class AllShops extends Component {

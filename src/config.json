@@ -1,6 +1,0 @@
-{
-  "localApi":"http://127.0.0.1:8000",
-  "apiUrl": "http://160.153.251.149:8000/api",
-  "storageUrl": "http://160.153.251.149:8000/storage/images",
-  "header": { "Content-Type": "application/json", "Accept": "application/json" }
-}

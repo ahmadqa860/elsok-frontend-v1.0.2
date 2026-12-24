@@ -1,7 +1,7 @@
 import React from 'react';
 import Joi from "joi-browser";
 import http from '../../services/httpService';
-import {apiUrl} from '../../config.json';
+import {apiUrl} from '../../config';
 import Form from '../common/form';
 
 class EditProduct extends Form{

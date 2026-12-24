@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom';
-import {storageUrl} from '../../config.json';
+import {storageUrl} from '../../config';
 
 const Product =(props)=>{
     /* const {valid} = this.props; */

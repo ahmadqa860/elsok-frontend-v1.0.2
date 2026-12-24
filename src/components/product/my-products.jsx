@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import http from '../../services/httpService';
-import {apiUrl} from '../../config.json';
+import {apiUrl} from '../../config';
 import ProfileSidebar from '../utils/profileSidebar';
 import ProfileHeader from '../utils/profileHeader';
 import Product from '../utils/product';

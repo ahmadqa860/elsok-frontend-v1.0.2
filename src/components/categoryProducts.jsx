@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import {apiUrl} from "../config.json";
+import config from "../config.json";
 import http from "../services/httpService";
 
 import Product from "./utils/product";
@@ -19,7 +19,7 @@ class CategoryProducts extends Component{
         
         currentCategoryUrl = this.props.match.params.categoryUrl;
         this.setState({currentCategoryUrl}); 
-        const {data} = await http.get(`${apiUrl}/shop/${currentCategoryUrl}`);
+        const {data} = await http.get(`${config.apiUrl}/shop/${currentCategoryUrl}`);
         this.setState({data});
         this.setState({validUser:false});
     
@@ -32,7 +32,7 @@ class CategoryProducts extends Component{
         {
             currentCategoryUrl = this.props.match.params.categoryUrl; 
             this.setState({currentCategoryUrl});
-            const {data} = await http.get(`${apiUrl}/shop/${currentCategoryUrl}`);
+            const {data} = await http.get(`${config.apiUrl}/shop/${currentCategoryUrl}`);
             this.setState({data});
         }
 

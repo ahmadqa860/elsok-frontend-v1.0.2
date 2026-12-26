@@ -1,7 +1,6 @@
 import React,{Component} from 'react';
 import http from '../../services/httpService';
-import {apiUrl} from '../../config.json';
-import {storageUrl} from '../../config.json';
+import config from '../../config.json';
 import { Link } from 'react-router-dom';
 import "../../css/productDetails.css";
 import {
@@ -22,9 +21,9 @@ class ProductView extends Component{
     async componentDidMount(){
         const productId = this.props.match.params.id;
         //const category = this.props.match.params.categoryUrl;
-        var {data} = await http.get(`${apiUrl}/shop/products/${productId}`); 
+        var {data} = await http.get(`${config.apiUrl}/shop/products/${productId}`); 
         this.setState({data});
-        data = await (await http.get(`${apiUrl}/shop/productContact/${productId}`)).data;
+        data = await (await http.get(`${config.apiUrl}/shop/productContact/${productId}`)).data;
         this.setState({contactInfo:data});
     }
 
@@ -50,7 +49,7 @@ class ProductView extends Component{
                                         return(
                                         <div className={carouselCls} key={index}>
                                             <span className="gallery_img"  title="Second Slide">
-                                                <img className="d-block w-100" src={`${storageUrl}/${image.img_src}`} alt="Second slide"/>
+                                                <img className="d-block w-100" src={`${config.storageUrl}/${image.img_src}`} alt="Second slide"/>
                                             </span>
                                             <div className="product_badge">
                                                 <span className="badge-new">Sale</span>
@@ -68,7 +67,7 @@ class ProductView extends Component{
                                             }
 
                                             return(
-                                                <li key={index} className={cls}  data-target="#product_details_slider" data-slide-to={index}  style={{backgroundImage: `url(${storageUrl}/${image.img_src})`}} />
+                                                <li key={index} className={cls}  data-target="#product_details_slider" data-slide-to={index}  style={{backgroundImage: `url(${config.storageUrl}/${image.img_src})`}} />
                                             );
                                             
                                         })

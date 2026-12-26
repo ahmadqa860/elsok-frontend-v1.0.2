@@ -1,6 +1,6 @@
 import React,{Component} from 'react';
 import http from "../../services/httpService";
-import {apiUrl} from "../../config.json";
+import config from "../../config.json";
 import { NavLink } from 'react-router-dom';
 
 import carsCategoryImage from "../../img/bg-img/carsCategory.jpg";
@@ -11,10 +11,17 @@ import toolsCategoryImage from "../../img/bg-img/toolsCategory.jpg";
 import "../../css/fonts-colors.css";
 
 class CategoryArea extends Component {
+    state = {
+        categories: []
+    };
 
     async componentDidMount(){
-        const {data}  = await http.get(`${apiUrl}/categories`);
-        this.setState({categories:data});
+        try {
+            const {data}  = await http.get(`${config.apiUrl}/categories`);
+            this.setState({categories:data});
+        } catch (error) {
+            console.error("Error fetching categories:", error);
+        }
     }
 
     render(){
@@ -65,7 +72,7 @@ class CategoryArea extends Component {
                             <div className="apparels_offer_info d-flex align-items-center">
                                 <div className="apparels-offer-content">
                                     <h4>عقارات مدنية &amp; <br/><span>تجارية</span></h4>
-                                    <NavLink  to="/categories/cars">أراضي, شقق, محلات تجارية, عمارات للبيع أو للأستئجار</NavLink>
+                                    <NavLink  to="/listings">أراضي, شقق, محلات تجارية, عمارات للبيع أو للأستئجار</NavLink>
                                 </div>
                             </div>
                         </div>

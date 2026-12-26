@@ -1,6 +1,6 @@
 import React from "react";
 import http from "../../services/httpService";
-import { apiUrl } from "../../config.json";
+import config from "../../config.json";
 import Form from "../common/form";
 import ProfileSidebar from '../utils/profileSidebar';
 import ProfileHeader from '../utils/profileHeader';
@@ -16,7 +16,7 @@ class Profile extends Form {
   };
 
   async componentDidMount(){
-      const { data } = await http.get(`${apiUrl}/user/profile`);
+      const { data } = await http.get(`${config.apiUrl}/user/profile`);
       this.setState({data});
   }
 

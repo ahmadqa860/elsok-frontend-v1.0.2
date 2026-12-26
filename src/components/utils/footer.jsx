@@ -1,107 +1,95 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import playStore from "../../img/core-img/play-store.png";
-import appStore from "../../img/core-img/app-store.png";
+import elsokLogo from "../../img/core-img/elsok-logo.svg";
 
 const Footer = () => {
   return (
-    <footer className="footer_area section_padding_100_0">
-    <div className="container">
+    <footer className="elsok-footer">
+      <div className="container">
         <div className="row">
-            
-            <div className="col-12 col-sm-6 col-md-5 col-lg-4 col-xl-3">
-                <div className="single_footer_area mb-100">
-                    <div className="footer_heading mb-4">
-                        <h6>تواصل معنا</h6>
-                    </div>
-                    <ul className="footer_content">
-                        <li><span>العنوان</span> حيفا</li>
-                        <li><span>الهاتف</span>052-2264702</li>
-                        <li><span>البريد الألكتروني:</span>elsok.group@gmail.com</li>
-                    </ul>
-                    <div className="footer_social_area mt-15">
-                        <a to="https://www.facebook.com/elsok.net/" href="https://www.facebook.com/elsok.net/" target="_blank" rel="noopener noreferrer"><i className="fa fa-facebook" aria-hidden="true" ></i></a>
-                    </div>
-                </div>
+          {/* Brand + contact */}
+          <div className="col-12 col-md-6 col-lg-4 mb-4">
+            <div className="f-brand">
+              <img src={elsokLogo} width="90" alt="السوق" className="mb-3" />
+              <p>
+                السوق - منصتك للإعلانات العقارية. شقق، فلل، أراضي ومحلات
+                تجارية للبيع والإيجار في جميع المدن.
+              </p>
+              <div className="f-social mt-3">
+                <a
+                  href="https://www.facebook.com/elsok.net/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i className="fa fa-facebook"></i>
+                </a>
+                <a href="#">
+                  <i className="fa fa-whatsapp"></i>
+                </a>
+                <a href="#">
+                  <i className="fa fa-instagram"></i>
+                </a>
+              </div>
             </div>
+          </div>
 
-           
-            <div className="col-12 col-sm-6 col-md col-lg-4 col-xl-2">
-                <div className="single_footer_area mb-100">
-                    <div className="footer_heading mb-4">
-                        <h6>لدينا بالسوق</h6>
-                    </div>
-                    <ul className="footer_widget_menu">
-                        <li><Link to="/"><i className="icofont-rounded-left"></i>الرئيسية</Link></li>
-                        <li><Link to="/categories/cars"><i className="icofont-rounded-left"></i>سيارات</Link></li>
-                        <li><Link to="/categories/electronics"><i className="icofont-rounded-left"></i>الألكترونيات</Link></li>
-                        <li><Link to="/categories/immovables"><i className="icofont-rounded-left"></i>عقارات</Link></li>
-                        <li><Link to="/categories/mobiles"><i className="icofont-rounded-left"></i>الجوالات</Link></li>
-                        <li><Link to="/categories/pcs&accessories"><i className="icofont-rounded-left"></i>الكمبيوتر ومستلزماته</Link></li>
-                        <li><Link to="#"><i className="icofont-rounded-left"></i>الموضة</Link></li>
-                    </ul>
-                </div>
-            </div>
+          {/* Browse */}
+          <div className="col-6 col-md-3 col-lg-2 mb-4">
+            <h6 className="f-title">تصفح العقارات</h6>
+            <ul>
+              <li><Link to="/listings">كل الإعلانات</Link></li>
+              <li><Link to="/listings?listing_type=sale">للبيع</Link></li>
+              <li><Link to="/listings?listing_type=rent">للإيجار</Link></li>
+              <li><Link to="/listings?property_type=apartment">شقق</Link></li>
+              <li><Link to="/listings?property_type=villa">فلل</Link></li>
+              <li><Link to="/listings?property_type=land">أراضي</Link></li>
+            </ul>
+          </div>
 
-           
-            <div className="col-12 col-sm-6 col-md col-lg-4 col-xl-2">
-                <div className="single_footer_area mb-100">
-                    <div className="footer_heading mb-4">
-                        <h6>عن السوق</h6>
-                    </div>
-                    <ul className="footer_widget_menu">
-                        <li><Link to="#"><i className="icofont-rounded-left"></i>ما هو السوق؟</Link></li>
-                        <li><Link to="#"><i className="icofont-rounded-left"></i>كيف أستخدم الموقع؟</Link></li>
-                        <li><Link to="#"><i className="icofont-rounded-left"></i>الخدمات الأعلانية</Link></li>
-                        <li><Link to="#"><i className="icofont-rounded-left"></i>فريق السوق</Link></li>
-                    </ul>
-                </div>
-            </div>
+          {/* Account */}
+          <div className="col-6 col-md-3 col-lg-2 mb-4">
+            <h6 className="f-title">حسابك</h6>
+            <ul>
+              <li><Link to="/signin">تسجيل الدخول</Link></li>
+              <li><Link to="/signup">حساب جديد</Link></li>
+              <li><Link to="/my-listings">إعلاناتي</Link></li>
+              <li><Link to="/my-listings/new">أضف إعلان</Link></li>
+              <li><Link to="/dashboard">لوحة التحكم</Link></li>
+            </ul>
+          </div>
 
-           
-            <div className="col-12 col-sm-6 col-md-5 col-lg-4 col-xl-2">
-                <div className="single_footer_area mb-100">
-                    <div className="footer_heading mb-4">
-                        <h6>مساعدة</h6>
-                    </div>
-                    <ul className="footer_widget_menu">
-                        <li><Link to="#"><i className="icofont-rounded-left"></i>اتصل بنا</Link></li>
-                        <li><Link to="#"><i className="icofont-rounded-left"></i>اتفاقية الاستخدام</Link></li>
-                        <li><Link to="#"><i className="icofont-rounded-left"></i>سياسة الخصوصية</Link></li>
-                        <li><Link to="#"><i className="icofont-rounded-left"></i>قواعد السلامة</Link></li>
-                    </ul>
-                </div>
-            </div>
-
-       
-            <div className="col-12 col-md-7 col-lg-8 col-xl-3">
-                <div className="single_footer_area mb-100">
-                    <div className="footer_heading mb-4">
-                        <h6>قريبا سيتم تحميل التطبيق</h6>
-                    </div>
-                    <div className="apps_download">
-                        <Link to="#"><img src={playStore} alt="Play Store"/></Link>
-                        <Link to="#"><img src={appStore} alt="Apple Store"/></Link>
-                    </div>
-                </div>
-            </div>
+          {/* Contact */}
+          <div className="col-12 col-md-6 col-lg-4 mb-4">
+            <h6 className="f-title">تواصل معنا</h6>
+            <ul className="f-contact">
+              <li>
+                <i className="icofont-location-pin"></i>
+                <span>حيفا</span>
+              </li>
+              <li>
+                <i className="icofont-ui-call"></i>
+                <span dir="ltr">052-2264702</span>
+              </li>
+              <li>
+                <i className="icofont-envelope"></i>
+                <span dir="ltr">elsok.group@gmail.com</span>
+              </li>
+              <li>
+                <i className="icofont-clock-time"></i>
+                <span>الأحد - الخميس: 9:00 - 18:00</span>
+              </li>
+            </ul>
+          </div>
         </div>
-    </div>
 
-  
-    <div className="footer_bottom_area">
-        <div className="container">
-            <div className="row align-items-center">
-               
-                <div className="col-12 col-md-6">
-                    <div className="copywrite_text">
-                        <p>Made with <i className="fa fa-heart" aria-hidden="true"></i> by <Link to="#">ELSOK TEAM</Link></p>
-                    </div>
-                </div>
-            </div>
+        <div className="f-bottom">
+          <p>
+            © {new Date().getFullYear()} السوق - جميع الحقوق محفوظة |{" "}
+            <Link to="/contact-us">اتصل بنا</Link>
+          </p>
         </div>
-    </div>
-</footer>
+      </div>
+    </footer>
   );
 };
 

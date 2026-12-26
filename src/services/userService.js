@@ -1,10 +1,10 @@
 import http from "./httpService";
-import { apiUrl } from "../config.json";
+import config from "../config.json";
 
 let tokenKey = "elsok-token";
 
 export async function login(email, password) {
-  const { data } = await http.post(`${apiUrl}/login`, {
+  const { data } = await http.post(`${config.apiUrl}/login`, {
     email: email,
     password: password,
   });
@@ -16,7 +16,7 @@ export async function logout() {
 }
 
 export async function register({ email, password, password_confirmation }) {
-  const { data } = await http.post(`${apiUrl}/register`, {
+  const { data } = await http.post(`${config.apiUrl}/register`, {
     email: email,
     password: password,
     password_confirmation: password_confirmation,
@@ -28,8 +28,7 @@ export async function registerUser(
   { identity=null, name, mobile, address, city_id },
   userType
 ) {
-  console.log(userType);
-  await http.post(`${apiUrl}/user/profile`, {
+  await http.post(`${config.apiUrl}/user/profile`, {
     identity: identity,
     name,
     mobile,

@@ -17,6 +17,8 @@ class ProfileSidebar extends Component{
                 <div className="my-account-navigation mb-50">
                     <ul>
                         <li><NavLink to="/dashboard">لوحة رئيسية</NavLink></li>
+                        <li><NavLink to="/my-listings">إعلاناتي</NavLink></li>
+                        <li><NavLink to="/my-listings/new">أضف إعلان</NavLink></li>
                         <li><NavLink to="/product/my-products">منتجاتي</NavLink></li>
                         <li><NavLink to="/product/add-product">أضف منتج</NavLink></li>
                         <li><NavLink to="/" onClick={this.handleLogout}>تسجيل خروج</NavLink></li>

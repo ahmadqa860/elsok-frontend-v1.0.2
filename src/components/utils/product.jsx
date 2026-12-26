@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom';
-import {storageUrl} from '../../config.json';
+import config from '../../config.json';
 
 const Product =(props)=>{
     /* const {valid} = this.props; */
@@ -11,8 +11,8 @@ const Product =(props)=>{
             <div className="single-product-area mb-30">
                 <div className="product_image">
                                         
-                     <img className="normal_img" width='300px' height='450px' src={`${storageUrl}/${product.images[0].img_src}`} alt=""/>
-                    <img className="hover_img" width='300px' height='450px' src={`${storageUrl}/${product.images[0].img_src}`}  alt=""/>
+                     <img className="normal_img" width='300px' height='450px' src={`${config.storageUrl}/${product.images[0].img_src}`} alt=""/>
+                    <img className="hover_img" width='300px' height='450px' src={`${config.storageUrl}/${product.images[0].img_src}`}  alt=""/>
  
                                         
                     {/* <div className="product_badge">

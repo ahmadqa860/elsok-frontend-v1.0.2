@@ -1,6 +1,6 @@
 import React from 'react'
 import Form from '../common/form'
-import {apiUrl} from "../../config.json";
+import config from "../../config.json";
 import http from '../../services/httpService';
 
 class DeleteShop extends Form {
@@ -10,7 +10,7 @@ class DeleteShop extends Form {
 
       doSubmit = async ()=>{
         const productId = this.props.match.params.id;
-        const {data} = await http.delete(`${apiUrl}/seller-products/${productId}`);
+        const {data} = await http.delete(`${config.apiUrl}/seller-products/${productId}`);
         console.log(data); 
       }
     

@@ -1,7 +1,7 @@
 import React from 'react';
 import Joi from "joi-browser";
 import http from '../../services/httpService';
-import {apiUrl} from '../../config.json';
+import config from '../../config.json';
 import Form from '../common/form';
 
 class EditProduct extends Form{
@@ -21,9 +21,9 @@ class EditProduct extends Form{
     async componentDidMount(){
         const productId = this.props.match.params.id;
         
-        var {data} = await http.get(`${apiUrl}/seller-products/${productId}`);
+        var {data} = await http.get(`${config.apiUrl}/seller-products/${productId}`);
         this.setState({data:this.mapToViewModel(data)});
-        data  = await (await http.get(`${apiUrl}/categories`)).data;
+        data  = await (await http.get(`${config.apiUrl}/categories`)).data;
         this.setState({categories:data});
     }
 
@@ -60,7 +60,7 @@ class EditProduct extends Form{
         var {data} = this.state;
         const productId = this.props.match.params.id;
         try{
-            await http.put(`${apiUrl}/seller-products/${productId}`,data);
+            await http.put(`${config.apiUrl}/seller-products/${productId}`,data);
 
         }catch(ex){
             const { data } = ex.response;

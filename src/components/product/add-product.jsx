@@ -2,7 +2,7 @@ import React  from 'react'
 import Form from '../common/form';
 import Joi from "joi-browser";
 import http from "../../services/httpService";
-import {apiUrl} from "../../config.json";
+import config from "../../config.json";
 import ProfileHeader from '../utils/profileHeader';
 import ProfileSidebar from '../utils/profileSidebar';
 import LoadingPage from "../utils/loadingPage";
@@ -26,7 +26,7 @@ class AddNewProduct extends Form{
     };
 
     async componentDidMount(){
-        const {data}  = await http.get(`${apiUrl}/categories`);
+        const {data}  = await http.get(`${config.apiUrl}/categories`);
         this.setState({categories:data});
     }
 
@@ -85,7 +85,7 @@ class AddNewProduct extends Form{
             bodyFormData.append('product_price',data.product_price);
         
             try{
-                await http.post(`${apiUrl}/seller-products`,bodyFormData);
+                await http.post(`${config.apiUrl}/seller-products`,bodyFormData);
                 this.props.history.replace("/product/my-products");
             }catch (ex) {
                 const { data } = ex.response;

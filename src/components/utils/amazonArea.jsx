@@ -1,6 +1,6 @@
 import React from 'react';
 import "../../css/fonts-colors.css";
-import amazonLogo from "../../img/core-img/Amazon_logo.svg";
+import AmazonLogo from "../../img/core-img/AmazonLogo";
 
 
 
@@ -14,7 +14,7 @@ function AmazonArea() {
         <div className="container">
             <div className="row">
                 <div className="col-12 mt-50 d-flex justify-content-center">
-                    <h4 className="Lemonada-font"><span> <img src={amazonLogo} width="85" alt="amazon" />  </span>موقعنا بأشتراك</h4>
+                    <h4 className="Lemonada-font"><span> <AmazonLogo width="85" />  </span>موقعنا بأشتراك</h4>
                 </div>
                 <div className="col-12 col-md-12 col-lg-12">
                     <div className="single_catagory_area mt-30 ">

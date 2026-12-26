@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import http from '../../services/httpService';
-import {apiUrl} from '../../config.json';
+import config from '../../config.json';
 import ProfileSidebar from '../utils/profileSidebar';
 import ProfileHeader from '../utils/profileHeader';
 import Product from '../utils/product';
@@ -17,7 +17,7 @@ class MyProducts extends Component{
 
     async componentDidMount(){
         try{
-        const {data} = await http.get(`${apiUrl}/seller-products`);
+        const {data} = await http.get(`${config.apiUrl}/seller-products`);
         this.setState({data});
         this.setState({validUser:true});
         }catch(e){

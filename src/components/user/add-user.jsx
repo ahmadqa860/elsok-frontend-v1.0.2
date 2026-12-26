@@ -1,7 +1,7 @@
 import React from "react";
 import Joi from "joi-browser";
 import userService from "../../services/userService";
-import {apiUrl} from "../../config.json";
+import config from "../../config.json";
 import http from "../../services/httpService";
 import Form from "../common/form";
 import ProfileHeader from "../utils/profileHeader";
@@ -39,7 +39,7 @@ class AddUser extends Form {
   };
 
   async componentDidMount(){
-    const {data}  = await http.get(`${apiUrl}/cities`);
+    const {data}  = await http.get(`${config.apiUrl}/cities`);
     this.setState({cities:data});
   }
 

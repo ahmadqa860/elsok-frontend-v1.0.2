@@ -1,7 +1,7 @@
 import React,{Component} from 'react';
 import http from '../../services/httpService';
 import {logout} from '../../services/userService';
-import {apiUrl} from '../../config.json';
+import config from '../../config.json';
 import {NavLink} from 'react-router-dom';
 import "../../css/navbar.css";
 import elsokLogo from "../../img/core-img/elsok-logo.svg";
@@ -14,8 +14,13 @@ class Navbar extends Component{
     };
 
     async componentDidMount(){
-        const {data}  = await http.get(`${apiUrl}/categories`);
-        this.setState({categories:data});
+        try {
+            const {data}  = await http.get(`${config.apiUrl}/categories`);
+            this.setState({categories:data});
+        } catch (error) {
+            console.error('Error fetching categories:', error);
+            this.setState({categories:[]});
+        }
     }
     
     handleLogout = async()=>{
@@ -38,6 +43,7 @@ class Navbar extends Component{
                     <div className="collapse navbar-collapse" id="navbarResponsive">
                         <ul className="navbar-nav ml-auto my-2 my-lg-0">
                             <li key="#"><NavLink className="nav-link" to={'/'}>الرئيسية</NavLink></li>
+                            <li key="listings"><NavLink className="nav-link" to="/listings">العقارات</NavLink></li>
                                 {categories.map((categorie) =>
                                     <li key={categorie.categorie_url}><NavLink className="nav-link" to={"/categories/"+categorie.categorie_url} href={"/categories/"+categorie.categorie_url} >{categorie.categorie_title}</NavLink></li>
                                 )}
@@ -49,7 +55,8 @@ class Navbar extends Component{
                         {!user && (
                             <div className="mr-auto d-flex align-items-center justify-content-end">
                                 <div className="account-area header-user">
-                                    <NavLink className="nav-link"  to={"/signup"}>تسجيل الدخول</NavLink>
+                                    <NavLink className="nav-link"  to={"/signin"}>تسجيل الدخول</NavLink>
+                                    <NavLink className="nav-link"  to={"/signup"}>حساب جديد</NavLink>
                                 </div>
                             </div>
                         )}
@@ -63,6 +70,8 @@ class Navbar extends Component{
                                 <ul className="user-meta-dropdown">
                                     <li className="user-title"><span>اهلا</span> {user.name}</li>
                                     <li><NavLink to={"/dashboard"}>الحساب الخاص</NavLink></li>
+                                    <li><NavLink to={"/my-listings"}>إعلاناتي</NavLink></li>
+                                    <li><NavLink to={"/my-listings/new"}>أضف إعلان</NavLink></li>
                                     <li><NavLink to={"/product/add-product"}>أضف منتج</NavLink></li>
                                     <li><NavLink to={"/"} onClick={this.handleLogout}><i className="icofont-logout"></i>الخروج</NavLink></li>
                                 </ul>

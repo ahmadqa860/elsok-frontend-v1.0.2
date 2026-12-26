@@ -1,6 +1,6 @@
 import React from "react";
 import http from "../../services/httpService";
-import { apiUrl } from "../../config.json";
+import config from "../../config.json";
 import Form from '../common/form';
 import ProfileSidebar from '../utils/profileSidebar';
 import ProfileHeader from '../utils/profileHeader';
@@ -21,10 +21,10 @@ class Profile extends Form {
   };
 
   async componentDidMount(){
-      var { data } = await http.get(`${apiUrl}/user/profile`);
+      var { data } = await http.get(`${config.apiUrl}/user/profile`);
       console.log(data);
       this.setState({data});
-      data  = await (await http.get(`${apiUrl}/cities`)).data;
+      data  = await (await http.get(`${config.apiUrl}/cities`)).data;
       this.setState({cities:data});
   }
 
@@ -56,7 +56,7 @@ class Profile extends Form {
     doSubmit = async () => {
         var {data} = this.state;
         try{
-          await http.put(`${apiUrl}/user/profile/${data.id}`,data);
+          await http.put(`${config.apiUrl}/user/profile/${data.id}`,data);
 
         }catch(ex){
           console.log(ex);
